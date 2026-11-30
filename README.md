@@ -21,7 +21,7 @@ O carrinho tem dois "cérebros", cada um fazendo o que sabe fazer melhor:
 
 ```mermaid
 flowchart LR
-    Cel["Celular"] -. Wi-Fi .-> Radxa
+    Cel["Celular"] -. "Wi-Fi" .-> Radxa
     subgraph Carrinho
         Radxa["Radxa Zero 3E<br/>cérebro: câmera, rede, decisões"]
         ESP["ESP32<br/>reflexos: motores, sensores, parada de segurança"]
