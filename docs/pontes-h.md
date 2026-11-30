@@ -12,7 +12,7 @@ O problema: **toda chave real perde um pouco de tensão**. Num carrinho de 3,7 V
 
 ## Antigamente: L298N
 
-> O autor lembra de ter usado o "LM35" na época. O LM35 é um sensor de temperatura; o driver de motor clássico daquela época era o **L298N** (ou o seu irmão menor, o L293D). **A confirmar pelo autor.**
+> Foi o driver que o autor usava nos projetos de antigamente (confirmado por ele em 30/11/2026). Na memória ficou como "LM35", mas o LM35 é um sensor de temperatura: o driver era o **L298N**.
 
 - Usa **transistores bipolares**. Eles perdem uma tensão quase fixa: **cerca de 2 a 3 V** somando os dois transistores do caminho, a 1 A.
 - Foi feito para tensões maiores: o motor precisa de **pelo menos uns 5 V** na alimentação.

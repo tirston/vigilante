@@ -58,4 +58,4 @@ Guarde a data da última entrada do diário que você já publicou. Na próxima 
 
 ## Pauta pronta: pontes H, ontem e hoje
 
-O [docs/pontes-h.md](pontes-h.md) explica por que o carrinho ficou fraco com um canal do DRV8833, compara com o L298N dos kits de Arduino de antigamente e mostra por que ligar dois canais em paralelo deve resolver. Bom para uma publicação explicativa. Só publique o nome do driver que o autor usava antigamente depois que ele confirmar (está marcado "a confirmar").
+O [docs/pontes-h.md](pontes-h.md) explica por que o carrinho ficou fraco com um canal do DRV8833, compara com o L298N dos kits de Arduino de antigamente e mostra por que ligar dois canais em paralelo deve resolver. Bom para uma publicação explicativa. O autor confirmou: o driver que ele usava antigamente era o L298N.
