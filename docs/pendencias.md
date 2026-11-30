@@ -5,7 +5,9 @@ Dúvidas e riscos que só se resolvem na bancada. Quando resolver, marque o item
 ## Para a Fase 0 (só olhando e medindo)
 
 - [x] **Fios do carrinho.** Resolvido em 30/11/2026: tração = vermelho e preto finos (capa preta); direção = amarelo e azul; bateria = vermelho e preto grossos; lanternas = vermelho e preto com conector branco. Tabela em [ligacoes.md](ligacoes.md).
-- [ ] **Polaridade da bateria e das lanternas**, com multímetro.
+- [x] **Polaridade da bateria.** Pela marcação da placa original: vermelho grosso = V+, preto grosso = V−. Vale conferir com multímetro antes de ligar nas pontes H.
+- [ ] **Polaridade das lanternas** (a placa marca L+ e L−; conferir qual fio é qual) e a tensão em que acendem.
+- [ ] **Chave liga/desliga:** a original (SW1) é soldada na placa que vai sair. Reaproveitar ou arranjar outra para o + da bateria.
 - [ ] **Corrente do motor de tração**, com a roda livre e travada. A ponte H em paralelo entrega cerca de 3 A. Se o motor travado pedir muito mais, a ponte se protege e desliga.
 - [ ] **ESC de 30 A: qual a faixa de tensão na etiqueta?** Se não aceitar 3,7 V, confirma a decisão D-006.
 - [ ] **Cabo da câmera: 15 ou 22 pinos?** A Radxa Zero 3E usa 22 pinos (0,5 mm). Se veio só o de 15, comprar o cabo 15→22.

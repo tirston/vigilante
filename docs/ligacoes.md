@@ -110,11 +110,18 @@ O que falta decidir na Fase 3: por onde passa a serial.
 
 Identificados em 30/11/2026, com o carrinho aberto e a placa original ainda no lugar. Foto: [midia/2026-11-30_placa-original-e-fios.jpg](../midia/2026-11-30_placa-original-e-fios.jpg).
 
-| Fio do carrinho | Cor | Vai para |
-|---|---|---|
-| Motor de tração | Vermelho e preto **finos**, que seguem dentro de uma capa preta | OUT do DRV8833 nº1 |
-| Motor de direção | Amarelo e azul | OUT1 / OUT2 do DRV8833 nº2 |
-| Bateria | Vermelho e preto **grossos** | Chave e VM das pontes H / GND |
-| Lanternas | Vermelho e preto com conector branco, solto da placa | Livre (futuro: canal sobrando do DRV8833 nº2) |
+| Fio | Cor | Marcação na placa original | Vai para |
+|---|---|---|---|
+| Motor de tração | Vermelho fino | F | OUT do DRV8833 nº1 |
+| Motor de tração | Preto fino | B | OUT do DRV8833 nº1 |
+| Motor de direção | Amarelo | L | OUT1 do DRV8833 nº2 |
+| Motor de direção | Azul | R | OUT2 do DRV8833 nº2 |
+| Bateria + | Vermelho grosso | V+ | Chave, depois VM das duas pontes H |
+| Bateria − | Preto grosso | V− | GND comum |
+| Lanternas | Vermelho e preto, conector branco | L+ / L− | Livre (futuro: canal sobrando do DRV8833 nº2) |
 
-Ainda a confirmar com multímetro: a polaridade da bateria (pela cor, vermelho é o +) e das lanternas. Nos motores a polaridade não importa: se girar ao contrário, inverte-se no `config.h`.
+Os fios finos da tração seguem dentro de uma capa preta. A polaridade da bateria vem da marcação impressa na placa (V+ no vermelho, V− no preto); ainda não foi medida com multímetro. Nos motores a polaridade não importa: se girar ao contrário, inverte-se no `config.h`.
+
+A placa original é uma **RS-2012J, 2,4 GHz** (data impressa 2024.01.15). Tem pontos de solda marcados F/B (frente/ré), L/R (esquerda/direita), V+/V−, L+/L− (lanternas) e ANT (antena).
+
+**Atenção:** a chave liga/desliga do carrinho (SW1) é soldada nessa placa. Quando a placa sair, a chave sai junto: a nova montagem precisa de outra chave no fio + da bateria, ou de reaproveitar essa.
