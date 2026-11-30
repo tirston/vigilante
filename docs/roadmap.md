@@ -2,7 +2,7 @@
 
 Sete fases pequenas. Cada uma termina em algo que **funciona e dá para mostrar**. Só passa para a próxima quando o "pronto quando" for verdade.
 
-Situação atual: **Fase 0**.
+Situação atual: **Fase 1** (Fase 0 concluída em 30/11/2026).
 
 ---
 
@@ -21,6 +21,8 @@ Situação atual: **Fase 0**.
 7. Conferir os itens de [pendencias.md](pendencias.md) que dá para resolver só olhando (cabo da câmera, etiqueta do ESC).
 
 **Pronto quando:** os fios estão identificados e anotados, e a página de controle abre no celular.
+
+**Concluída em 30/11/2026.** Itens que não bloqueavam e passaram para a Fase 1: corrente do motor de tração, lanternas, chave liga/desliga, saída do power bank, tensão com a bateria cheia. Passo a passo da gravação em [gravacao-linux.md](gravacao-linux.md).
 
 **Dá uma publicação:** o carrinho aberto, antes e depois; a página de controle no celular.
 

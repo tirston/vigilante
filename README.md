@@ -8,10 +8,10 @@ Um carrinho de controle remoto barato (Oike 1:16) adaptado com eletrônica embar
 
 | | |
 |---|---|
-| **Fase atual** | Fase 0 — Bancada |
+| **Fase atual** | Fase 1 — Obedece ao celular |
 | **Última atualização** | 30/11/2026 |
-| **Onde estamos** | Todas as peças em mãos. Carrinho aberto e fios identificados. Firmware inicial pronto, ainda não gravado. Nada montado no carrinho ainda. |
-| **Próximo passo** | Gravar o firmware em um ESP32 solto e abrir a página de controle no celular |
+| **Onde estamos** | Fase 0 concluída: fios identificados, firmware gravado em um ESP32 solto e página de controle abrindo no celular. Nada montado no carrinho ainda. |
+| **Próximo passo** | Fase 1: ligar ESP32 e pontes H aos motores e dirigir com as rodas no ar |
 
 A história completa, dia a dia, está no [DIARIO.md](DIARIO.md).
 
@@ -44,8 +44,8 @@ Cada fase tem um critério simples de "pronto". Só passa para a próxima quando
 
 | Fase | Nome | Pronto quando... | Situação |
 |---|---|---|---|
-| 0 | Bancada | sei qual fio é de qual motor e o ESP32 grava | **em andamento** |
-| 1 | Obedece ao celular | dirijo o carrinho pelo celular, sem a placa original | a fazer |
+| 0 | Bancada | sei qual fio é de qual motor e o ESP32 grava | **concluída** |
+| 1 | Obedece ao celular | dirijo o carrinho pelo celular, sem a placa original | **em andamento** |
 | 2 | Reflexos | ele para sozinho antes de bater | a fazer |
 | 3 | Cérebro a bordo | a Radxa manda no ESP32 | a fazer |
 | 4 | Olhos | dirijo vendo só a câmera | a fazer |
@@ -80,6 +80,7 @@ Mais detalhes em [firmware/esp32/README.md](firmware/esp32/README.md).
 | [docs/ligacoes.md](docs/ligacoes.md) | Pinagem e fiação |
 | [docs/decisoes.md](docs/decisoes.md) | Decisões tomadas e o porquê |
 | [docs/pendencias.md](docs/pendencias.md) | Dúvidas e riscos a conferir na bancada |
+| [docs/gravacao-linux.md](docs/gravacao-linux.md) | Passo a passo real da primeira gravação do ESP32 no Linux |
 | [docs/para-o-bot.md](docs/para-o-bot.md) | Guia para o bot que publica a evolução do projeto |
 | [docs/prompt-do-bot.md](docs/prompt-do-bot.md) | O prompt colado no bot para ele virar o relações públicas |
 | [AGENTS.md](AGENTS.md) | Regras para qualquer IA que for mexer no projeto |

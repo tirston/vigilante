@@ -32,6 +32,43 @@ Modelo de entrada:
 
 ---
 
+## 2026-11-30 — ESP32 gravado, página abrindo no celular: Fase 0 concluída
+
+**Fase:** 0 — Bancada
+
+**IA que ajudou:** Claude Opus 5.5 — guiou a instalação do PlatformIO e a gravação passo a passo, diagnosticou o cabo só de carga e a falha de gravação, ajustou a velocidade de gravação e escreveu esta documentação.
+
+**O que foi feito**
+- PlatformIO Core 6.2.0 instalado em um desktop com Ubuntu.
+- Firmware compilado de primeira, sem mudar o código: RAM 15,4%, Flash 77,4%.
+- Gravado em um ESP32 devkit de 38 pinos (USB-C, CP2102), solto, sem nada ligado nos pinos.
+- Na serial apareceu `Vigilante pronto. Wi-Fi "Vigilante" -> http://192.168.4.1`.
+- O celular entrou no Wi-Fi Vigilante e abriu a página de controle. Segurando "frente", o estado mudou de "parado" para "andando". A página só mostra "andando" quando o ESP32 responde, então o comando chegou à placa.
+- Multímetro na bateria: vermelho grosso = +, confirmado. Leitura de 3,83 V (parcialmente carregada).
+- ESC de 30 A: não tem a tensão impressa. Anúncios do mesmo modelo dizem 4,8–8,4 V (2S). A decisão de usar o DRV8833 na tração continua.
+- Cabo da câmera: veio só o de 15 pinos. A câmera serve; falta o cabo 15→22 pinos para a Radxa (só na Fase 4).
+- Passo a passo completo, com os comandos e as saídas reais, em [docs/gravacao-linux.md](docs/gravacao-linux.md).
+
+**Testado em hardware:** gravação, mensagem na serial, página no celular e resposta ao comando, tudo com o ESP32 solto. **Não testado:** nada com os motores ligados.
+
+**O que aprendi / o que deu errado**
+- O primeiro cabo USB-C era só de carga: o LED da placa acendia, mas o Linux não via nada (nenhuma linha nova no `dmesg`). Trocando o cabo, apareceu `cp210x converter now attached to ttyUSB0`.
+- A primeira gravação falhou com `No more data to read from the serial port`. Baixar a velocidade de gravação de 460800 para 115200 resolveu, sem precisar apertar o botão BOOT. Gravar leva cerca de 1 minuto.
+- Ao reiniciar pelo botão EN, a serial mostra várias linhas `rst:ets` antes do boot normal. Não atrapalhou.
+- O firmware não imprime na serial os comandos que chegam pelo Wi-Fi, só os digitados no monitor.
+
+**Ficou para a Fase 1:** corrente do motor de tração, lanternas, chave liga/desliga, saída do power bank, tensão com a bateria cheia.
+
+**Próximo passo**
+- Comprar o cabo da câmera 15→22 pinos.
+- Fase 1: ligar ESP32 e pontes H aos motores e dirigir com as rodas no ar.
+
+**Mídia:**
+- [midia/2026-11-30_pagina-no-celular-esp32-real.png](midia/2026-11-30_pagina-no-celular-esp32-real.png) — a página de controle servida pelo ESP32 de verdade, aberta no celular.
+- [midia/2026-11-30_pagina-andando-esp32-real.png](midia/2026-11-30_pagina-andando-esp32-real.png) — segurando "frente": o ESP32 respondeu e o estado virou "andando".
+
+---
+
 ## 2026-11-30 — Carrinho aberto, fios identificados
 
 **Fase:** 0 — Bancada

@@ -4,7 +4,7 @@ Fase 1: o carrinho obedece ao celular.
 
 O ESP32 cria um Wi-Fi, serve uma página de controle e aciona os dois motores. Sem comando por 0,4 s, para tudo.
 
-**Situação (30/11/2026):** escrito e com a lógica conferida em simulação no computador (ver "Testar sem hardware"). Ainda não foi compilado para o ESP32 de verdade nem testado no carrinho: a primeira gravação pode pedir pequenos ajustes.
+**Situação (30/11/2026):** compilado e gravado em um ESP32 solto (devkit 38 pinos, CP2102), sem nada ligado nos pinos. A página abriu no celular e respondeu aos comandos. Ainda não testado com os motores. Passo a passo em [docs/gravacao-linux.md](../../docs/gravacao-linux.md).
 
 ## Gravar
 
@@ -17,7 +17,9 @@ O ESP32 cria um Wi-Fi, serve uma página de controle e aciona os dois motores. S
    ```
 4. Deve aparecer: `Vigilante pronto. Wi-Fi "Vigilante" -> http://192.168.4.1`
 
-Se a gravação não começar, segure o botão **BOOT** da placa enquanto aparece `Connecting...`.
+Se a gravação não começar, segure o botão **BOOT** da placa enquanto aparece `Connecting...`. A velocidade de gravação está em 115200: em 460800 a gravação caía com `No more data to read from the serial port`.
+
+No Linux, se a placa não aparecer como `/dev/ttyUSB0`, troque o cabo: cabo USB só de carga acende o LED mas não passa dados.
 
 ## Usar
 
