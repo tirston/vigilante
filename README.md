@@ -79,6 +79,7 @@ Mais detalhes em [firmware/esp32/README.md](firmware/esp32/README.md).
 | [docs/componentes.md](docs/componentes.md) | Lista de peças e o papel de cada uma |
 | [docs/ligacoes.md](docs/ligacoes.md) | Pinagem e fiação |
 | [docs/decisoes.md](docs/decisoes.md) | Decisões tomadas e o porquê |
+| [docs/pontes-h.md](docs/pontes-h.md) | Pontes H: L298N de antigamente, DRV8833 de hoje e por que usar em paralelo |
 | [docs/pendencias.md](docs/pendencias.md) | Dúvidas e riscos a conferir na bancada |
 | [docs/gravacao-linux.md](docs/gravacao-linux.md) | Passo a passo real da primeira gravação do ESP32 no Linux |
 | [docs/para-o-bot.md](docs/para-o-bot.md) | Guia para o bot que publica a evolução do projeto |

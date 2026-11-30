@@ -54,3 +54,8 @@ Guarde a data da última entrada do diário que você já publicou. Na próxima 
 | Ponte H / DRV8833 | O chip que liga, desliga e inverte os motores |
 | Failsafe | A parada de segurança: sem comando, o carrinho para sozinho |
 | Fase | Cada etapa do [roadmap](roadmap.md), de 0 a 6 |
+
+
+## Pauta pronta: pontes H, ontem e hoje
+
+O [docs/pontes-h.md](pontes-h.md) explica por que o carrinho ficou fraco com um canal do DRV8833, compara com o L298N dos kits de Arduino de antigamente e mostra por que ligar dois canais em paralelo deve resolver. Bom para uma publicação explicativa. Só publique o nome do driver que o autor usava antigamente depois que ele confirmar (está marcado "a confirmar").
