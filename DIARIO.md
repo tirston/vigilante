@@ -32,6 +32,50 @@ Modelo de entrada:
 
 ---
 
+## 2026-11-30 — Primeira vez andando pelo celular (e fraco no tapete)
+
+**Fase:** 1 — Obedece ao celular (em andamento)
+
+**IA que ajudou:** Claude Opus 5.5 — guiou a montagem fio a fio pelo celular, conferiu fotos e medições, ajustou o `PWM_MINIMO` no firmware (simulação: 28 checagens, 0 falhas) e escreveu esta documentação.
+
+**O que foi feito**
+- Power bank i2GO (manual: saída 5 V / 2,1 A) liga o ESP32 direto pelo USB-C. Wi-Fi e página funcionando, sem desligar sozinho em 2 minutos.
+- DRV8833: barras de pinos soldadas em casa. Multímetro mostrou que o pino EEP não tem resistor para o VCC: ligado no 3V3 do ESP32.
+- Só um DRV8833 à mão na hora: montagem provisória com um canal para cada motor (tração em OUT1/OUT2, direção em OUT3/OUT4). Tabela em [docs/ligacoes.md](docs/ligacoes.md).
+- Fios dos motores dessoldados da placa original e emendados em jumpers. Bateria: − em Y para o GND do DRV8833 e do ESP32; + num jumper até o VCC.
+- Sem chave liga/desliga por enquanto: o conector da bateria faz esse papel.
+- Polaridade conferida com multímetro depois de ligar: +3,8 V entre VCC e GND do módulo. LED verde do DRV8833 aceso.
+- Teste `T` pela serial, rodas no ar: frente, ré, esquerda e direita certas de primeira. Nada a inverter no `config.h`.
+- Pelo celular, rodas no ar: a tração só saía do lugar com cerca de 70% no slider. `PWM_MINIMO` passou de 90 para 200 e regravado: o 30% passou a arrancar.
+- Parada de segurança: `M 60 0` pela serial dá um tranco de 0,4 s e para sozinho. Pelo celular, segurando "frente" e bloqueando a tela, a roda parou rápido nas 3 tentativas.
+- No chão: o carrinho andou comandado pelo celular, mas fraco. **No tapete não conseguiu andar.**
+
+**Testado em hardware:** tudo acima. **Não testado:** desligar o Wi-Fi do celular com o carrinho andando (difícil sozinho; o bloqueio de tela foi usado no lugar), a volta completa na sala, corrente do motor e autonomia.
+
+**O que aprendi / o que deu errado**
+- Com a placa original, a mesma bateria andava bem no tapete. Então o gargalo provável não é a bateria, é a perda dentro do DRV8833 com um canal só (D-017).
+- A bateria foi ligada antes da conferência de polaridade combinada. Deu certo, mas a regra continua: medir antes.
+- O motor parado com pouca força e a direção segurando no batente "apitam": é o PWM de 1 kHz do `analogWrite`. Não esquenta.
+- O DRV8833 ficou frio a pouco morno, sem desligar.
+- Um `git pull` falhou porque havia uma alteração local no `platformio.ini` (o mesmo `upload_speed` já corrigido no repositório). E com o ESP32 no power bank o upload tentou a porta errada (`/dev/ttyS0`): gravar com `--upload-port /dev/ttyUSB0`.
+- Bateria de 9 V foi descartada como solução: não entrega corrente de arrancada e é mais que o dobro da tensão do motor.
+
+**Próximo passo**
+- Achado o segundo DRV8833: montar a tração com os dois canais em paralelo (tabelas de [docs/ligacoes.md](docs/ligacoes.md)) e testar no tapete.
+- Carregar a bateria até o fim e medir (estava em 3,83 V).
+- Se continuar fraco: avaliar ESC de 30 A + LiPo 2S (D-017).
+- Comprar uma chave mini para o + da bateria e DRV8833 de reserva.
+
+**Mídia:**
+- [midia/2026-11-30_drv8833-marcacoes.jpg](midia/2026-11-30_drv8833-marcacoes.jpg) — o módulo DRV8833 e suas marcações.
+- [midia/2026-11-30_esp32-no-power-bank.jpg](midia/2026-11-30_esp32-no-power-bank.jpg) — ESP32 alimentado direto pelo power bank.
+- [midia/2026-11-30_fase1-fiacao-esp32-drv8833.jpg](midia/2026-11-30_fase1-fiacao-esp32-drv8833.jpg) — jumpers entre ESP32 e DRV8833.
+- [midia/2026-11-30_fase1-motores-emendados.jpg](midia/2026-11-30_fase1-motores-emendados.jpg) — fios dos motores emendados em jumpers.
+- [midia/2026-11-30_fase1-bateria-ligada-drv8833.jpg](midia/2026-11-30_fase1-bateria-ligada-drv8833.jpg) — bateria ligada, LED verde do DRV8833 aceso.
+- [midia/2026-11-30_fase1-bancada.jpg](midia/2026-11-30_fase1-bancada.jpg) — a bancada da Fase 1.
+
+---
+
 ## 2026-11-30 — De onde vêm as peças
 
 **Fase:** 1 — Obedece ao celular (ainda não iniciada na bancada)

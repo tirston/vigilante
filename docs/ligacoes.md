@@ -2,7 +2,7 @@
 
 Pinagem e fiação. Este arquivo e `firmware/esp32/include/pinos.h` precisam dizer sempre a mesma coisa.
 
-**Situação:** planejado. Nada foi montado nem testado ainda (30/11/2026).
+**Situação (30/11/2026):** montagem provisória com **um** DRV8833 testada e funcionando (ver "Montagem provisória" abaixo). Próximo passo: a montagem com dois DRV8833 descrita nas tabelas, com a tração em paralelo.
 
 ## Cinco regras antes de ligar qualquer fio
 
@@ -61,6 +61,27 @@ Os dois canais da ponte trabalham juntos para dobrar a corrente disponível (cer
 Se um motor girar ao contrário, não precisa trocar fio: mude `INVERTER_TRACAO` ou `INVERTER_DIRECAO` em `firmware/esp32/include/config.h`.
 
 Se um motor não reagir, confira o pino EEP/SLP: em alguns módulos ele precisa estar em 3,3 V para a ponte acordar.
+
+## Montagem provisória (30/11/2026) — um DRV8833 só
+
+Usada enquanto só havia um módulo. Funcionou pelo celular, mas sem força para andar no tapete.
+
+| DRV8833 | Liga em |
+|---|---|
+| GND | GND do ESP32 e − da bateria (emenda em Y no fio preto grosso) |
+| VCC | + da bateria (jumper marrom; o conector da bateria é a chave) |
+| EEP | 3V3 do ESP32 |
+| IN1 / IN2 | GPIO 25 / 26 (tração) |
+| IN3 / IN4 | GPIO 32 / 33 (direção) |
+| OUT1 / OUT2 | motor de tração (vermelho fino / preto fino, emendados em jumpers) |
+| OUT3 / OUT4 | motor de direção (amarelo / azul, emendados em jumpers) |
+| ULT | livre |
+
+Com essa ordem, frente, ré, esquerda e direita saíram certas: `INVERTER_TRACAO` e `INVERTER_DIRECAO` ficaram em 0. Tensão medida entre VCC e GND do módulo com a bateria ligada: +3,8 V.
+
+Montagem com jumpers soldados nas pontas dos fios do carrinho e isolados com fita, tudo solto em cima do chassi. Fotos: [midia/2026-11-30_fase1-fiacao-esp32-drv8833.jpg](../midia/2026-11-30_fase1-fiacao-esp32-drv8833.jpg), [midia/2026-11-30_fase1-motores-emendados.jpg](../midia/2026-11-30_fase1-motores-emendados.jpg), [midia/2026-11-30_fase1-bateria-ligada-drv8833.jpg](../midia/2026-11-30_fase1-bateria-ligada-drv8833.jpg).
+
+**Ordem dos pinos do módulo (SKU GR-S0147-0):** de um lado IN4, IN3, GND, VCC, IN2, IN1; do outro EEP, OUT1, OUT2, OUT3, OUT4, ULT. Os pares que vão em paralelo (IN1/IN3, IN2/IN4, OUT1/OUT3, OUT2/OUT4) **não são vizinhos**: unir com pontes de fio no lado das marcações. Foto: [midia/2026-11-30_drv8833-marcacoes.jpg](../midia/2026-11-30_drv8833-marcacoes.jpg).
 
 ## Energia
 

@@ -130,3 +130,39 @@ O que foi decidido, por quê, e quando vale a pena rever. Decisão nova entra no
 **Por quê:** transparência, e porque comparar o que cada modelo consegue fazer faz parte da graça do projeto.
 
 **Primeiro registro:** a estrutura do repositório, a documentação e o firmware inicial foram escritos com o Claude Fable 5.2.
+
+---
+
+## D-014 — O conector da bateria é a chave liga/desliga
+**Data:** 30/11/2026
+
+**Decisão:** por enquanto não há chave. A bateria dos motores liga e desliga pelo próprio conector dela. Uma chave (gangorra mini KCD11 ou alavanca mini) entra no fio + quando for comprada.
+
+**Por quê:** a chave original (SW1) saiu junto com a placa original. Puxar o conector corta a energia na hora, sem peça nova. Ligar tudo direto, sem nenhum jeito de cortar, foi descartado: sem corte rápido não dá para reagir se algo esquentar, e a célula de lítio descarregaria até estragar.
+
+---
+
+## D-015 — EEP do DRV8833 ligado no 3V3 do ESP32
+**Data:** 30/11/2026
+
+**Decisão:** o pino EEP (sleep) de cada DRV8833 vai no 3V3 do ESP32.
+
+**Por quê:** medido com multímetro no módulo usado (SKU GR-S0147-0): entre EEP e VCC não há resistor (o valor só sobe devagar, como capacitor carregando). Sem nada ligado, o EEP fica solto e a ponte dorme.
+
+---
+
+## D-016 — PWM_MINIMO = 200
+**Data:** 30/11/2026
+
+**Decisão:** `PWM_MINIMO` passou de 90 para 200 (de 255).
+
+**Por quê:** com um canal do DRV8833, a roda de tração no ar só saía do lugar a partir de cerca de 70% no slider (duty de ~205). Abaixo disso o motor só chiava. Com 200, o 30% do slider já arranca.
+
+---
+
+## D-017 — Tração fraca: primeiro o paralelo, depois (talvez) ESC + 2S
+**Data:** 30/11/2026
+
+**Decisão:** montar a tração com os dois canais do DRV8833 em paralelo, como planejado. Só se continuar fraca, avaliar o ESC de 30 A com bateria LiPo 2S (7,4 V) e limite de potência no firmware.
+
+**Por quê:** com um canal só, o carrinho andou pelo celular mas não conseguiu andar no tapete. Com a placa original, a mesma bateria andava bem no tapete, então o gargalo provável é a perda dentro do driver, não a bateria. O paralelo divide essa perda pela metade e custa só um módulo. Bateria de 9 V foi descartada: não entrega a corrente de arrancada e é mais que o dobro da tensão do motor.
