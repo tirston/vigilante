@@ -42,7 +42,7 @@ Modelo de entrada:
 - Carrinho aberto, com a placa original ainda no lugar.
 - Fios identificados: motor de direção = amarelo e azul; bateria = vermelho e preto grossos; motor de tração = vermelho e preto finos, que seguem dentro de uma capa preta; lanternas = vermelho e preto com conector branco, que estava solto da placa.
 - Placa original retirada do chassi (ainda com os fios soldados) e fotografada. É uma RS-2012J de 2,4 GHz, com data 2024.01.15 impressa.
-- As marcações da placa confirmam os fios: F/B na tração, L (amarelo) e R (azul) na direção, V+ no vermelho grosso e V− no preto grosso, L+/L− nas lanternas.
+- As marcações da placa confirmam os fios: F/B na tração, L (amarelo) e R (azul) na direção, V+ no vermelho grosso e V− no preto grosso, L+ no vermelho das lanternas (L− no preto).
 - Tabela de fiação real preenchida em [docs/ligacoes.md](docs/ligacoes.md).
 
 **O que aprendi / o que deu errado**
@@ -51,7 +51,7 @@ Modelo de entrada:
 - A chave liga/desliga do carrinho é soldada na placa original. Tirando a placa, a chave vai junto: vai ser preciso reaproveitar essa ou colocar outra.
 
 **Próximo passo**
-- Conferir com multímetro a polaridade da bateria (a placa indica vermelho = +) e das lanternas.
+- Conferir com multímetro a polaridade da bateria (a placa indica vermelho = +).
 - Resolver a chave liga/desliga.
 - Gravar o firmware em um ESP32 solto e abrir a página de controle no celular.
 

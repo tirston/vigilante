@@ -6,7 +6,8 @@ Dúvidas e riscos que só se resolvem na bancada. Quando resolver, marque o item
 
 - [x] **Fios do carrinho.** Resolvido em 30/11/2026: tração = vermelho e preto finos (capa preta); direção = amarelo e azul; bateria = vermelho e preto grossos; lanternas = vermelho e preto com conector branco. Tabela em [ligacoes.md](ligacoes.md).
 - [x] **Polaridade da bateria.** Pela marcação da placa original: vermelho grosso = V+, preto grosso = V−. Vale conferir com multímetro antes de ligar nas pontes H.
-- [ ] **Polaridade das lanternas** (a placa marca L+ e L−; conferir qual fio é qual) e a tensão em que acendem.
+- [x] **Polaridade das lanternas.** Pela marcação da placa original: vermelho = L+, preto = L−.
+- [ ] **Lanternas:** em que tensão e corrente acendem? Descobrir antes de ligar em uma ponte H ou em um pino.
 - [ ] **Chave liga/desliga:** a original (SW1) é soldada na placa que vai sair. Reaproveitar ou arranjar outra para o + da bateria.
 - [ ] **Corrente do motor de tração**, com a roda livre e travada. A ponte H em paralelo entrega cerca de 3 A. Se o motor travado pedir muito mais, a ponte se protege e desliga.
 - [ ] **ESC de 30 A: qual a faixa de tensão na etiqueta?** Se não aceitar 3,7 V, confirma a decisão D-006.

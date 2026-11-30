@@ -118,7 +118,8 @@ Identificados em 30/11/2026, com o carrinho aberto e a placa original ainda no l
 | Motor de direção | Azul | R | OUT2 do DRV8833 nº2 |
 | Bateria + | Vermelho grosso | V+ | Chave, depois VM das duas pontes H |
 | Bateria − | Preto grosso | V− | GND comum |
-| Lanternas | Vermelho e preto, conector branco | L+ / L− | Livre (futuro: canal sobrando do DRV8833 nº2) |
+| Lanternas + | Vermelho (conector branco) | L+ | Livre (futuro: canal sobrando do DRV8833 nº2) |
+| Lanternas − | Preto (conector branco) | L− | Livre |
 
 Os fios finos da tração seguem dentro de uma capa preta. A polaridade da bateria vem da marcação impressa na placa (V+ no vermelho, V− no preto); ainda não foi medida com multímetro. Nos motores a polaridade não importa: se girar ao contrário, inverte-se no `config.h`.
 
