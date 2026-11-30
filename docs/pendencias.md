@@ -12,7 +12,7 @@ Dúvidas e riscos que só se resolvem na bancada. Quando resolver, marque o item
 - [ ] **Corrente do motor de tração**, com a roda livre e travada. A ponte H em paralelo entrega cerca de 3 A. Se o motor travado pedir muito mais, a ponte se protege e desliga.
 - [x] **ESC de 30 A: faixa de tensão.** Conferido em 30/11/2026: o ESC não traz a tensão impressa (só "RC 20A 30A para 1/18 1/24 1/28 Mini Z Drift"; transistor 20N03). ESCs vendidos com essa mesma descrição informam 4,8–8,4 V (LiPo 2S), acima dos 3,7–4,2 V da bateria de 1 célula. D-006 mantida. Faixa exata deste ESC não confirmada.
 - [x] **Cabo da câmera: 15 ou 22 pinos?** Conferido em 30/11/2026: veio só o de 15 pinos. A câmera serve; falta comprar o cabo 15→22 pinos ("cabo câmera Raspberry Pi Zero", 15 pinos 1,0 mm → 22 pinos 0,5 mm). Só faz falta na Fase 4.
-- [ ] **Comprar o cabo da câmera 15→22 pinos.** Antes da Fase 4.
+- [ ] **Comprar o cabo da câmera 15→22 pinos** (ou uma câmera OV5647 "para Pi Zero" que já venha com cabo de 22 pinos, 0,5 mm: em 30/11/2026 o cabo sozinho custava quase o preço de uma câmera). Antes da Fase 4.
 - [ ] **Saída do power bank:** quantos amperes diz a etiqueta? A Radxa recomenda fonte de 5 V/2 A ou mais.
 
 ## Para a Fase 1
