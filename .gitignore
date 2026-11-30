@@ -1,0 +1,19 @@
+# PlatformIO
+.pio/
+.vscode/
+
+# Segredos (senhas de Wi-Fi, tokens)
+segredos.h
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Simulação
+firmware/esp32/simulacao/teste
