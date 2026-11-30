@@ -81,6 +81,7 @@ Mais detalhes em [firmware/esp32/README.md](firmware/esp32/README.md).
 | [docs/decisoes.md](docs/decisoes.md) | Decisões tomadas e o porquê |
 | [docs/pendencias.md](docs/pendencias.md) | Dúvidas e riscos a conferir na bancada |
 | [docs/para-o-bot.md](docs/para-o-bot.md) | Guia para o bot que publica a evolução do projeto |
+| [docs/prompt-do-bot.md](docs/prompt-do-bot.md) | O prompt colado no bot para ele virar o relações públicas |
 | [AGENTS.md](AGENTS.md) | Regras para qualquer IA que for mexer no projeto |
 | [firmware/esp32/](firmware/esp32/) | Código do ESP32 (PlatformIO + Arduino) e a simulação que testa a lógica no computador |
 | [radxa/](radxa/) | Código e configuração da Radxa (a partir da Fase 3) |

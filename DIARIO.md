@@ -45,6 +45,7 @@ Modelo de entrada:
 - Escrito o primeiro firmware do ESP32 (Fase 1): o ESP32 cria um Wi-Fi, serve uma página de controle para o celular e aciona os dois motores, parando sozinho se ficar 0,4 s sem comando.
 - A lógica do firmware foi conferida em uma simulação no computador (28 checagens, todas passando: parada de segurança, rampa, ré, direção, comandos inválidos) e a página de controle foi aberta em um navegador com tela de celular. **Ainda não foi compilado para o ESP32 de verdade nem testado no carrinho.**
 - Definida a regra de transparência: toda mudança registra qual modelo de IA ajudou.
+- Preparado o bot de relações públicas: um guia de publicação ([docs/para-o-bot.md](docs/para-o-bot.md)) e o prompt que dá a ele essa função ([docs/prompt-do-bot.md](docs/prompt-do-bot.md)). O bot ainda não foi configurado.
 - Definido o caminho: começar só com o ESP32 dirigindo o carrinho pelo celular. A Radxa e a câmera entram depois.
 
 **O que aprendi / o que deu errado**
