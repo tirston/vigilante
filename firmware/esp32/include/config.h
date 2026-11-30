@@ -27,4 +27,4 @@
 // --- Direção (motor DC: esquerda / centro / direita) ---
 #define INVERTER_DIRECAO 0        // troque para 1 se "direita" virar para a esquerda
 #define DIRECAO_PULSO_MS 150      // força total só no começo, para chegar no batente
-#define DIRECAO_FORCA_SEGURAR 150 // 0..255: depois segura com menos força (esquenta menos)
+#define DIRECAO_FORCA_SEGURAR 255 // 0..255: força para segurar a roda virada. Com 150 (Fase 1) virava pouco; testando 255

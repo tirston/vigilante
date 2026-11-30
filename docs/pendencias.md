@@ -22,7 +22,7 @@ Dúvidas e riscos que só se resolvem na bancada. Quando resolver, marque o item
 - [x] **O power bank liga o ESP32 direto?** Sim, testado em 30/11/2026: ligou pelo USB-C/USB-C, o Wi-Fi apareceu, a página funcionou e o power bank não desligou sozinho em 2 minutos.
 - [ ] **O DRV8833 aguenta o motor de tração na prática?** Com um canal só (30/11/2026): ficou frio a pouco morno, não desligou, mas **não teve força para andar no tapete**. Testar de novo com os dois canais em paralelo (D-017).
 - [x] **Pino EEP/SLP do DRV8833:** medido em 30/11/2026: não há resistor entre EEP e VCC. Precisa ligar em 3,3 V (D-015). Funcionou assim.
-- [x] **Motor de direção:** com `DIRECAO_FORCA_SEGURAR` = 150, segura a roda virada e não esquenta (30/11/2026). Apita enquanto segura (ver PWM de 1 kHz abaixo).
+- [ ] **Motor de direção:** com `DIRECAO_FORCA_SEGURAR` = 150, não esquentou, mas **virava bem pouco** (com a placa original, as curvas eram bem mais fechadas). Subido para 255 (força total enquanto vira). Testar com a direção no próprio DRV8833 e conferir se o motor esquenta segurando virado. Apita enquanto segura (ver PWM de 1 kHz abaixo).
 - [ ] **Autonomia** com a bateria original de 500 mAh. Cronometrar.
 - [ ] **Parada de segurança com o Wi-Fi do celular desligado, carrinho no chão.** Já testado (30/11/2026): `M 60 0` pela serial (tranco de 0,4 s e para) e bloqueio da tela do celular segurando "frente" (parou rápido, 3 vezes). Falta desligar o Wi-Fi de verdade com o carrinho andando (precisa de duas pessoas, ou uma dirige e a outra desliga).
 - [ ] **Apito do PWM:** o `analogWrite` usa 1 kHz, audível. Motor parado ou direção no batente "cantam". Não esquenta. Subir para ~20 kHz tira o apito, mas pode mudar o `PWM_MINIMO`. Deixar para depois do paralelo.
