@@ -32,6 +32,29 @@ Modelo de entrada:
 
 ---
 
+## 2026-11-30 — Carrinho aberto, fios identificados
+
+**Fase:** 0 — Bancada
+
+**IA que ajudou:** Claude Fable 5.2 — registrou na documentação a identificação dos fios feita pelo autor.
+
+**O que foi feito**
+- Carrinho aberto, com a placa original ainda no lugar.
+- Fios identificados: motor de direção = amarelo e azul; bateria = vermelho e preto grossos; motor de tração = vermelho e preto finos, que seguem dentro de uma capa preta; lanternas = vermelho e preto com conector branco, que estava solto da placa.
+- Tabela de fiação real preenchida em [docs/ligacoes.md](docs/ligacoes.md).
+
+**O que aprendi / o que deu errado**
+- Há dois pares vermelho e preto além do das lanternas: o que diferencia bateria de tração é a espessura do fio.
+- O motor de direção tem um capacitor soldado nos terminais.
+
+**Próximo passo**
+- Confirmar com multímetro a polaridade da bateria e das lanternas.
+- Gravar o firmware em um ESP32 solto e abrir a página de controle no celular.
+
+**Mídia:** [midia/2026-11-30_placa-original-e-fios.jpg](midia/2026-11-30_placa-original-e-fios.jpg) — a placa original e os fios, vistos de cima.
+
+---
+
 ## 2026-11-30 — As peças chegaram e o projeto ganhou estrutura
 
 **Fase:** 0 — Bancada

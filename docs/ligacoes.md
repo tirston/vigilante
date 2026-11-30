@@ -108,15 +108,13 @@ O que falta decidir na Fase 3: por onde passa a serial.
 
 ## Registro da fiação real
 
-Preencher na Fase 0, ao desmontar o carrinho.
+Identificados em 30/11/2026, com o carrinho aberto e a placa original ainda no lugar. Foto: [midia/2026-11-30_placa-original-e-fios.jpg](../midia/2026-11-30_placa-original-e-fios.jpg).
 
 | Fio do carrinho | Cor | Vai para |
 |---|---|---|
-| Motor de tração A | | |
-| Motor de tração B | | |
-| Motor de direção A | | |
-| Motor de direção B | | |
-| Bateria + | | |
-| Bateria − | | |
-| Farol + | | |
-| Farol − | | |
+| Motor de tração | Vermelho e preto **finos**, que seguem dentro de uma capa preta | OUT do DRV8833 nº1 |
+| Motor de direção | Amarelo e azul | OUT1 / OUT2 do DRV8833 nº2 |
+| Bateria | Vermelho e preto **grossos** | Chave e VM das pontes H / GND |
+| Lanternas | Vermelho e preto com conector branco, solto da placa | Livre (futuro: canal sobrando do DRV8833 nº2) |
+
+Ainda a confirmar com multímetro: a polaridade da bateria (pela cor, vermelho é o +) e das lanternas. Nos motores a polaridade não importa: se girar ao contrário, inverte-se no `config.h`.

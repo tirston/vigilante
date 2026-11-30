@@ -10,8 +10,8 @@ Um carrinho de controle remoto barato (Oike 1:16) adaptado com eletrônica embar
 |---|---|
 | **Fase atual** | Fase 0 — Bancada |
 | **Última atualização** | 30/11/2026 |
-| **Onde estamos** | Todas as peças em mãos. Repositório, documentação e firmware inicial prontos. Nada montado no carrinho ainda. |
-| **Próximo passo** | Desmontar o carrinho, identificar os fios dos dois motores e gravar o firmware no ESP32 |
+| **Onde estamos** | Todas as peças em mãos. Carrinho aberto e fios identificados. Firmware inicial pronto, ainda não gravado. Nada montado no carrinho ainda. |
+| **Próximo passo** | Gravar o firmware em um ESP32 solto e abrir a página de controle no celular |
 
 A história completa, dia a dia, está no [DIARIO.md](DIARIO.md).
 
