@@ -20,7 +20,7 @@
 
 // --- Tração ---
 #define INVERTER_TRACAO 0     // troque para 1 se "frente" andar para trás
-#define PWM_MINIMO 90         // 0..255: abaixo disso o motor só zumbe e não gira
+#define PWM_MINIMO 200        // 0..255: abaixo disso o motor só zumbe e não gira (medido na Fase 1: ~205 com roda no ar)
 #define RAMPA_PASSO 10        // % de força somados a cada passo (suaviza a arrancada)
 #define RAMPA_INTERVALO_MS 10 // tempo entre passos da rampa
 
