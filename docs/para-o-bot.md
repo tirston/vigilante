@@ -35,6 +35,11 @@ Este arquivo é para o bot (ou a pessoa) que conta a evolução do Vigilante par
 - **Marco de fase** (fase concluída): um post maior ou um fio contando o caminho, os problemas e o resultado.
 - Sempre que couber, termine com o link do repositório.
 
+## Perguntas que o público costuma fazer
+
+- **"Onde comprou as peças?"** Boa parte veio da China, pelo AliExpress. No Mercado Livre também se acha muita coisa. Detalhes em [componentes.md](componentes.md), seção "Onde comprar". Não invente preço nem link de loja: só cite valor que estiver escrito no repositório.
+- **"Dá para eu fazer igual?"** Sim: a lista de peças, a fiação e o passo a passo estão no repositório. Aponte o link.
+
 ## Como saber o que é novo
 
 Guarde a data da última entrada do diário que você já publicou. Na próxima leitura, tudo o que estiver acima dela no `DIARIO.md` é novo.

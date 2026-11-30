@@ -54,6 +54,13 @@ Tudo o que está em mãos (as últimas peças chegaram em 30/11/2026), para que 
 | Placa de fibra de carbono 125 × 75 × 2 mm | Bandeja para fixar a eletrônica |
 | Jumpers dupont macho/fêmea | Ligações |
 
+## Onde comprar
+
+- **AliExpress (China):** de onde veio boa parte das peças deste projeto, incluindo o carrinho, a Radxa Zero 3E e a câmera. Costuma ter mais variedade; a entrega demora e pode haver imposto de importação.
+- **Mercado Livre (Brasil):** também se acha muita coisa por lá (ESP32, pontes H, sensores, jumpers), com entrega mais rápida.
+
+Para quem quiser repetir o projeto: nenhuma peça é rara. Vale pesquisar nos dois.
+
 ## O que provavelmente ainda vai faltar
 
 Nada disso é necessário para começar. São coisas que podem aparecer no caminho:

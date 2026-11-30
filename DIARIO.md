@@ -32,6 +32,26 @@ Modelo de entrada:
 
 ---
 
+## 2026-11-30 — De onde vêm as peças
+
+**Fase:** 1 — Obedece ao celular (ainda não iniciada na bancada)
+
+**IA que ajudou:** Claude Fable 5.2 — registrou a informação do autor na documentação e no guia do bot.
+
+**O que foi feito**
+- Registrado onde as peças foram compradas: boa parte veio da China, pelo AliExpress. No Mercado Livre também se acha muita coisa. Seção "Onde comprar" em [docs/componentes.md](docs/componentes.md).
+- O guia do bot ([docs/para-o-bot.md](docs/para-o-bot.md)) ganhou respostas para as perguntas "onde comprou?" e "dá para fazer igual?".
+
+**O que aprendi / o que deu errado**
+- Nada novo na bancada: entrada só de documentação.
+
+**Próximo passo**
+- Fase 1: ligar ESP32 e pontes H aos motores e dirigir com as rodas no ar.
+
+**Mídia:** nenhuma.
+
+---
+
 ## 2026-11-30 — ESP32 gravado, página abrindo no celular: Fase 0 concluída
 
 **Fase:** 0 — Bancada
