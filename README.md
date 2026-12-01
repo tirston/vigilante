@@ -10,8 +10,8 @@ Um carrinho de controle remoto barato (Oike 1:16) adaptado com eletrônica embar
 |---|---|
 | **Fase atual** | Fase 1 — Obedece ao celular |
 | **Última atualização** | 30/11/2026 |
-| **Onde estamos** | O carrinho já anda comandado pelo celular, com o ESP32 e uma ponte H no lugar da placa original, e para sozinho sem comando. Mas com um canal da ponte H só ele ficou fraco e não anda no tapete. |
-| **Próximo passo** | Montar a tração com os dois canais do DRV8833 em paralelo e testar no tapete |
+| **Onde estamos** | O carrinho anda comandado pelo celular e para sozinho sem comando. As duas pontes H estão com os canais em paralelo: a força melhorou bastante, mas ainda está fraco no tapete (testado com a bateria descarregada). |
+| **Próximo passo** | Testar com a bateria cheia, pôr capacitor no motor de tração e fazer a volta na sala |
 
 A história completa, dia a dia, está no [DIARIO.md](DIARIO.md).
 

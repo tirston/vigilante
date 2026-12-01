@@ -166,3 +166,12 @@ O que foi decidido, por quê, e quando vale a pena rever. Decisão nova entra no
 **Decisão:** montar a tração com os dois canais do DRV8833 em paralelo, como planejado. Só se continuar fraca, avaliar o ESC de 30 A com bateria LiPo 2S (7,4 V) e limite de potência no firmware.
 
 **Por quê:** com um canal só, o carrinho andou pelo celular mas não conseguiu andar no tapete. Com a placa original, a mesma bateria andava bem no tapete, então o gargalo provável é a perda dentro do driver, não a bateria. O paralelo divide essa perda pela metade e custa só um módulo. Bateria de 9 V foi descartada: não entrega a corrente de arrancada e é mais que o dobro da tensão do motor.
+
+---
+
+## D-018 — Direção também com os dois canais em paralelo
+**Data:** 30/11/2026
+
+**Decisão:** o DRV8833 nº2 (direção) também usa os dois canais em paralelo, com as mesmas 4 pontes do nº1 (IN1↔IN3, IN2↔IN4, OUT1↔OUT3, OUT2↔OUT4). `DIRECAO_FORCA_SEGURAR` foi para 255 (força total enquanto vira).
+
+**Por quê:** com um canal e força de segurar 150, a roda virava bem menos do que com a placa original. Virada na mão, ela vai bem mais longe: falta força ao motor para vencer a mola. Os canais livres do nº2 estavam sobrando (o farol fica para depois).

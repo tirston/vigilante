@@ -17,17 +17,18 @@ Dúvidas e riscos que só se resolvem na bancada. Quando resolver, marque o item
 
 ## Para a Fase 1
 
-- [ ] **Carga completa da bateria:** medir a tensão logo depois de carregar (esperado perto de 4,2 V).
+- [ ] **Carga completa da bateria:** medir a tensão logo depois de carregar (esperado perto de 4,2 V). Bateria: IMR14500, 3,7 V, 500 mAh, 1,85 Wh, conector SM de 2 pinos, sem placa de proteção visível. Em carga em 30/11/2026, à noite.
 
 - [x] **O power bank liga o ESP32 direto?** Sim, testado em 30/11/2026: ligou pelo USB-C/USB-C, o Wi-Fi apareceu, a página funcionou e o power bank não desligou sozinho em 2 minutos.
-- [ ] **O DRV8833 aguenta o motor de tração na prática?** Com um canal só (30/11/2026): ficou frio a pouco morno, não desligou, mas **não teve força para andar no tapete**. Testar de novo com os dois canais em paralelo (D-017).
+- [ ] **O DRV8833 aguenta o motor de tração na prática?** Com um canal só (30/11/2026): ficou frio a pouco morno, não desligou, mas **não teve força para andar no tapete**. Com os dois canais em paralelo (30/11/2026, noite): força bem maior nas rodas no ar e anda um pouco melhor no chão, **mas ainda fraco**. Bateria estava sem carga completa: testar de novo com ela cheia.
 - [x] **Pino EEP/SLP do DRV8833:** medido em 30/11/2026: não há resistor entre EEP e VCC. Precisa ligar em 3,3 V (D-015). Funcionou assim.
-- [ ] **Motor de direção:** com `DIRECAO_FORCA_SEGURAR` = 150, não esquentou, mas **virava bem pouco** (com a placa original, as curvas eram bem mais fechadas). Subido para 255 (força total enquanto vira). Testar com a direção no próprio DRV8833 e conferir se o motor esquenta segurando virado. Apita enquanto segura (ver PWM de 1 kHz abaixo).
+- [ ] **Motor de direção:** com `DIRECAO_FORCA_SEGURAR` = 150, não esquentou, mas **virava bem pouco** (com a placa original, as curvas eram bem mais fechadas). Subido para 255 e direção com os dois canais em paralelo (D-018): melhorou, mas **ainda vira menos que na mão** e **a esquerda vira menos que a direita**. Conferir com a bateria cheia; ver se a diferença entre os lados é mecânica (mola, folga, ajuste de centro). Apita enquanto segura (ver PWM de 1 kHz abaixo).
 - [ ] **Autonomia** com a bateria original de 500 mAh. Cronometrar.
 - [ ] **Parada de segurança com o Wi-Fi do celular desligado, carrinho no chão.** Já testado (30/11/2026): `M 60 0` pela serial (tranco de 0,4 s e para) e bloqueio da tela do celular segurando "frente" (parou rápido, 3 vezes). Falta desligar o Wi-Fi de verdade com o carrinho andando (precisa de duas pessoas, ou uma dirige e a outra desliga).
 - [ ] **Apito do PWM:** o `analogWrite` usa 1 kHz, audível. Motor parado ou direção no batente "cantam". Não esquenta. Subir para ~20 kHz tira o apito, mas pode mudar o `PWM_MINIMO`. Deixar para depois do paralelo.
 - [ ] **Corrente do motor de tração** com roda livre e travada: ainda não medida.
-- [ ] **Comprar:** chave mini para o + da bateria; DRV8833 de reserva (mesmo módulo, SKU GR-S0147-0).
+- [ ] **ESP32 reiniciou na arrancada da tração.** No primeiro `T` com a tração em paralelo, o ESP32 reiniciou (`POWERON_RESET`) duas vezes no passo "frente", alimentado pelo USB do desktop. Nos cerca de 10 testes seguintes, não repetiu. Suspeitas: ruído do motor de tração (ele não tem capacitor nos terminais; o de direção tem um "104") e corrente do motor passando pelo GND do ESP32. Correção planejada: capacitor cerâmico de 100 nF nos terminais do motor de tração (talvez reaproveitado da placa original) e, se precisar, um eletrolítico de 100–470 µF entre VCC e GND perto das pontes.
+- [ ] **Comprar:** chave mini para o + da bateria; DRV8833 de reserva (mesmo módulo, SKU GR-S0147-0); bateria 14500 reserva com conector SM de 2 pinos (conferir a polaridade ao receber); capacitores 100 nF.
 
 ## Para a Fase 3
 

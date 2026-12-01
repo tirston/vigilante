@@ -32,6 +32,37 @@ Modelo de entrada:
 
 ---
 
+## 2026-11-30 (noite) — Dois DRV8833 em paralelo: mais forte, mas ainda fraco
+
+**Fase:** 1 — Obedece ao celular (em andamento)
+
+**IA que ajudou:** Claude Opus 5.5 — passou o esquema de montagem com dois DRV8833 em paralelo, o roteiro de testes de curto com multímetro, diagnosticou o reset do ESP32, subiu `DIRECAO_FORCA_SEGURAR` para 255 (simulação: 28 checagens, 0 falhas), escreveu o comparativo de pontes H e esta documentação.
+
+**O que foi feito**
+- Achado o segundo DRV8833. Montagem nova: nº1 na tração e nº2 na direção, **os dois com os canais em paralelo** (pontes IN1↔IN3, IN2↔IN4, OUT1↔OUT3, OUT2↔OUT4 soldadas no lado das marcações). Tabelas em [docs/ligacoes.md](docs/ligacoes.md).
+- Antes de ligar a bateria: roteiro de continuidade com multímetro (curtos que não podem existir e pontes que têm que existir). Tudo certo. OUT2↔OUT3 no nº1 apita com o motor encaixado, porque passa pelo enrolamento do motor: normal.
+- `DIRECAO_FORCA_SEGURAR` de 150 para 255, porque a direção virava pouco.
+- Escrito [docs/pontes-h.md](docs/pontes-h.md): o L298N que o autor usava antigamente, o DRV8833 de hoje e por que o paralelo funciona.
+
+**Testado em hardware:** continuidade das pontes, teste `T` com rodas no ar (umas 10 vezes) e carrinho no chão pelo celular. **Não testado:** com a bateria carregada (estava abaixo de 3,83 V), parada de segurança desligando o Wi-Fi com o carrinho andando, corrente, temperatura depois de uso longo, autonomia.
+
+**O que aprendi / o que deu errado**
+- **A tração ficou bem mais forte** com os dois canais em paralelo, mesmo com a bateria sem carga. No chão anda um pouco melhor, **mas ainda está fraco**.
+- No primeiro `T` com o paralelo, **o ESP32 reiniciou** duas vezes no passo "frente" (`POWERON_RESET`). Depois não repetiu. Provável ruído do motor de tração na arrancada, que agora puxa mais corrente: ele não tem capacitor nos terminais, o de direção tem. Sem capacitor à mão hoje.
+- A direção virou mais, mas **ainda menos do que virando na mão**, e **a esquerda vira menos que a direita**.
+- Tudo foi testado com a bateria parcialmente descarregada. Ela está carregando.
+
+**Próximo passo**
+- Repetir os testes com a bateria cheia (medir a tensão antes).
+- Capacitor de 100 nF nos terminais do motor de tração (talvez da placa original).
+- Se continuar fraco com a bateria cheia: avaliar ESC de 30 A + LiPo 2S (D-017).
+- Faltam para fechar a Fase 1: volta na sala, parada de segurança com o Wi-Fi desligado e o carrinho andando, medições.
+
+**Mídia:**
+- [midia/2026-11-30_bateria-imr14500.jpg](midia/2026-11-30_bateria-imr14500.jpg) — a bateria original: IMR14500, 3,7 V, 500 mAh, conector SM de 2 pinos.
+
+---
+
 ## 2026-11-30 — Primeira vez andando pelo celular (e fraco no tapete)
 
 **Fase:** 1 — Obedece ao celular (em andamento)

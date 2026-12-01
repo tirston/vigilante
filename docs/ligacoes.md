@@ -2,7 +2,7 @@
 
 Pinagem e fiação. Este arquivo e `firmware/esp32/include/pinos.h` precisam dizer sempre a mesma coisa.
 
-**Situação (30/11/2026):** montagem provisória com **um** DRV8833 testada e funcionando (ver "Montagem provisória" abaixo). Próximo passo: a montagem com dois DRV8833 descrita nas tabelas, com a tração em paralelo.
+**Situação (30/11/2026, noite):** montados **dois** DRV8833, **ambos com os dois canais em paralelo** (D-017, D-018). Conferido com multímetro (continuidade das pontes e ausência de curto). Testado com as rodas no ar e no chão. A montagem com um DRV8833 só ficou registrada mais abaixo, como histórico.
 
 ## Cinco regras antes de ligar qualquer fio
 
@@ -43,26 +43,29 @@ Os dois canais da ponte trabalham juntos para dobrar a corrente disponível (cer
 | IN2 e IN4 (unidos) | GPIO 26 |
 | OUT1 e OUT3 (unidos) | Fio A do motor de tração |
 | OUT2 e OUT4 (unidos) | Fio B do motor de tração |
-| EEP / SLP (se existir) | 3V3 do ESP32 |
+| EEP | 3V3 do ESP32 (D-015) |
 
-## DRV8833 nº2 — direção
+## DRV8833 nº2 — direção (dois canais em paralelo)
+
+Mesmas pontes do nº1. Os canais livres que estavam reservados para o farol passaram a ajudar a direção (D-018).
 
 | Pino do módulo | Liga em |
 |---|---|
 | VM (ou VCC) | + da bateria 14500 (o mesmo ponto do nº1) |
 | GND | GND comum |
-| IN1 | GPIO 32 |
-| IN2 | GPIO 33 |
-| OUT1 | Fio A do motor de direção |
-| OUT2 | Fio B do motor de direção |
-| EEP / SLP (se existir) | 3V3 do ESP32 |
-| IN3, IN4, OUT3, OUT4 | Livres (candidatos a acionar o farol no futuro) |
+| IN1 e IN3 (unidos) | GPIO 32 |
+| IN2 e IN4 (unidos) | GPIO 33 |
+| OUT1 e OUT3 (unidos) | Amarelo do motor de direção |
+| OUT2 e OUT4 (unidos) | Azul do motor de direção |
+| EEP | 3V3 do ESP32 |
+
+**Emendas em Y (montagem de 30/11/2026):** + da bateria → VCC do nº1 e do nº2; − da bateria → GND do nº1, do nº2 e do ESP32; 3V3 do ESP32 → EEP do nº1 e do nº2.
 
 Se um motor girar ao contrário, não precisa trocar fio: mude `INVERTER_TRACAO` ou `INVERTER_DIRECAO` em `firmware/esp32/include/config.h`.
 
 Se um motor não reagir, confira o pino EEP/SLP: em alguns módulos ele precisa estar em 3,3 V para a ponte acordar.
 
-## Montagem provisória (30/11/2026) — um DRV8833 só
+## Histórico: montagem provisória (30/11/2026, tarde) — um DRV8833 só
 
 Usada enquanto só havia um módulo. Funcionou pelo celular, mas sem força para andar no tapete.
 
@@ -135,11 +138,11 @@ Identificados em 30/11/2026, com o carrinho aberto e a placa original ainda no l
 |---|---|---|---|
 | Motor de tração | Vermelho fino | F | OUT do DRV8833 nº1 |
 | Motor de tração | Preto fino | B | OUT do DRV8833 nº1 |
-| Motor de direção | Amarelo | L | OUT1 do DRV8833 nº2 |
-| Motor de direção | Azul | R | OUT2 do DRV8833 nº2 |
+| Motor de direção | Amarelo | L | OUT1 (+OUT3) do DRV8833 nº2 |
+| Motor de direção | Azul | R | OUT2 (+OUT4) do DRV8833 nº2 |
 | Bateria + | Vermelho grosso | V+ | Chave, depois VM das duas pontes H |
 | Bateria − | Preto grosso | V− | GND comum |
-| Lanternas + | Vermelho (conector branco) | L+ | Livre (futuro: canal sobrando do DRV8833 nº2) |
+| Lanternas + | Vermelho (conector branco) | L+ | Livre (os canais do nº2 agora são da direção) |
 | Lanternas − | Preto (conector branco) | L− | Livre |
 
 Os fios finos da tração seguem dentro de uma capa preta. A polaridade da bateria vem da marcação impressa na placa (V+ no vermelho, V− no preto); ainda não foi medida com multímetro. Nos motores a polaridade não importa: se girar ao contrário, inverte-se no `config.h`.
