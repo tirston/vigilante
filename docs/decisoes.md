@@ -175,3 +175,12 @@ O que foi decidido, por quê, e quando vale a pena rever. Decisão nova entra no
 **Decisão:** o DRV8833 nº2 (direção) também usa os dois canais em paralelo, com as mesmas 4 pontes do nº1 (IN1↔IN3, IN2↔IN4, OUT1↔OUT3, OUT2↔OUT4). `DIRECAO_FORCA_SEGURAR` foi para 255 (força total enquanto vira).
 
 **Por quê:** com um canal e força de segurar 150, a roda virava bem menos do que com a placa original. Virada na mão, ela vai bem mais longe: falta força ao motor para vencer a mola. Os canais livres do nº2 estavam sobrando (o farol fica para depois).
+
+---
+
+## D-019 — Sem capacitor no motor de tração, por enquanto
+**Data:** 30/11/2026
+
+**Decisão:** o autor decidiu não colocar capacitor no motor de tração agora.
+
+**Por quê:** o reset do ESP32 aconteceu só nos primeiros testes e não se repetiu em cerca de 10 testes seguintes. Se voltar a acontecer, o capacitor de 100 nF nos terminais do motor é a primeira coisa a tentar.
