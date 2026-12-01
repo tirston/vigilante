@@ -50,7 +50,7 @@ Modelo de entrada:
 - **A tração ficou bem mais forte** com os dois canais em paralelo, mesmo com a bateria sem carga. No chão anda um pouco melhor, **mas ainda está fraco**.
 - No primeiro `T` com o paralelo, **o ESP32 reiniciou** duas vezes no passo "frente" (`POWERON_RESET`). Depois não repetiu. Provável ruído do motor de tração na arrancada, que agora puxa mais corrente: ele não tem capacitor nos terminais, o de direção tem. Sem capacitor à mão hoje.
 - A direção virou mais, mas **ainda menos do que virando na mão**, e **a esquerda vira menos que a direita**.
-- Tudo foi testado com a bateria parcialmente descarregada. Ela está carregando.
+- Durante o teste, a tração ficou mais forte e a direção virando mais, **mas o carrinho perdeu força a certa altura**. Suspeita: bateria se esgotando (já começou pela metade, em 3,83 V, e só tem 500 mAh). Ela está carregando.
 
 **Próximo passo**
 - Repetir os testes com a bateria cheia (medir a tensão antes).
